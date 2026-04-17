@@ -183,6 +183,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
+  if (!args) {
+    return {
+      content: [{ type: "text", text: "Error: Missing arguments" }],
+      isError: true,
+    };
+  }
+
   try {
     switch (name) {
       case "add_family_member": {
@@ -243,7 +250,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
       case "get_week_schedule": {
         // Calculate week end date
-        const weekStart = new Date(args.week_start);
+        const weekStart = new Date(args.week_start as string);
         const weekEnd = new Date(weekStart);
         weekEnd.setDate(weekEnd.getDate() + 7);
 
@@ -345,7 +352,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case "get_upcoming_dates": {
-        const daysAhead = args.days_ahead || 30;
+        const daysAhead = Number(args.days_ahead) || 30;
         const today = new Date();
         const futureDate = new Date();
         futureDate.setDate(today.getDate() + daysAhead);
