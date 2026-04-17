@@ -1,0 +1,20 @@
+{
+  "name": "Raindrop.io Capture",
+  "description": "Sync bookmarks and highlights from Raindrop.io into Open Brain as searchable, embedded thoughts with source URLs, tags, and highlight annotations.",
+  "category": "integrations",
+  "author": {
+    "name": "Scott Pierce",
+    "github": "scottpierce"
+  },
+  "version": "1.0.0",
+  "requires": {
+    "open_brain": true,
+    "services": ["Raindrop.io API"],
+    "tools": ["Supabase CLI"]
+  },
+  "tags": ["raindrop", "bookmarks", "highlights", "read-later", "capture", "sync"],
+  "difficulty": "intermediate",
+  "estimated_time": "30 minutes",
+  "created": "2026-03-18",
+  "updated": "2026-03-18"
+}
